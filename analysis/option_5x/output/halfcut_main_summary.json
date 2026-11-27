@@ -1,0 +1,347 @@
+{
+  "spec": "하프컷 리버스_main 전략규칙 및 재현 명세 v1.0 (2026-11-23)",
+  "expiry_days": 297,
+  "computed_days": 283,
+  "excluded_days": {
+    "20250403": "missing_prior_for_ma",
+    "20251013": "missing_prior_for_ma",
+    "20260105": "missing_prior_for_ma",
+    "20260122": "missing_prior_for_ma",
+    "20260226": "missing_prior_for_ma",
+    "20260305": "missing_prior_for_ma",
+    "20260319": "missing_prior_for_ma",
+    "20260416": "missing_prior_for_ma",
+    "20260713": "missing_prior_for_ma",
+    "20260720": "missing_prior_for_ma",
+    "20260730": "missing_prior_for_ma",
+    "20260831": "missing_prior_for_ma",
+    "20260928": "missing_prior_for_ma",
+    "20261001": "missing_prior_for_ma"
+  },
+  "seed": 20000000,
+  "daily_budget": 5000000,
+  "x2": {
+    "lots": 752,
+    "exits": {
+      "target": 432,
+      "stop": 103,
+      "last_close": 217
+    },
+    "all": {
+      "period": "20230803~20261029",
+      "pnl": 26708000,
+      "return_pct": 133.54,
+      "trade_days": 236,
+      "win_days": 118,
+      "win_rate_pct": 50.0,
+      "max_drawdown_won": -59730000,
+      "seed_run": {
+        "end_cash": 4214000,
+        "return_pct": -78.93,
+        "skipped_days": 162
+      }
+    },
+    "years": {
+      "2023": {
+        "period": "20230803~20231228",
+        "pnl": 5695500,
+        "return_pct": 28.48,
+        "trade_days": 27,
+        "win_days": 14,
+        "win_rate_pct": 51.9,
+        "max_drawdown_won": -21206000,
+        "seed_run_fresh": {
+          "end_cash": 25695500,
+          "return_pct": 28.48,
+          "skipped_days": 0
+        }
+      },
+      "2024": {
+        "period": "20240102~20241230",
+        "pnl": -16046500,
+        "return_pct": -80.23,
+        "trade_days": 70,
+        "win_days": 32,
+        "win_rate_pct": 45.7,
+        "max_drawdown_won": -42758000,
+        "seed_run_fresh": {
+          "end_cash": 3292500,
+          "return_pct": -83.54,
+          "skipped_days": 58
+        }
+      },
+      "2025": {
+        "period": "20250102~20251230",
+        "pnl": -14889500,
+        "return_pct": -74.45,
+        "trade_days": 80,
+        "win_days": 38,
+        "win_rate_pct": 47.5,
+        "max_drawdown_won": -39853500,
+        "seed_run_fresh": {
+          "end_cash": 1267500,
+          "return_pct": -93.66,
+          "skipped_days": 53
+        }
+      },
+      "2026": {
+        "period": "20260112~20261029",
+        "pnl": 51948500,
+        "return_pct": 259.74,
+        "trade_days": 59,
+        "win_days": 34,
+        "win_rate_pct": 57.6,
+        "max_drawdown_won": -20584000,
+        "seed_run_fresh": {
+          "end_cash": 71948500,
+          "return_pct": 259.74,
+          "skipped_days": 0
+        }
+      }
+    },
+    "lots_2026": 530
+  },
+  "x3": {
+    "lots": 752,
+    "exits": {
+      "target": 274,
+      "last_close": 347,
+      "stop": 131
+    },
+    "all": {
+      "period": "20230803~20261029",
+      "pnl": -59222000,
+      "return_pct": -296.11,
+      "trade_days": 236,
+      "win_days": 83,
+      "win_rate_pct": 35.2,
+      "max_drawdown_won": -163963000,
+      "seed_run": {
+        "end_cash": 1899000,
+        "return_pct": -90.5,
+        "skipped_days": 205
+      }
+    },
+    "years": {
+      "2023": {
+        "period": "20230803~20231228",
+        "pnl": 575500,
+        "return_pct": 2.88,
+        "trade_days": 27,
+        "win_days": 11,
+        "win_rate_pct": 40.7,
+        "max_drawdown_won": -29211000,
+        "seed_run_fresh": {
+          "end_cash": 20575500,
+          "return_pct": 2.88,
+          "skipped_days": 0
+        }
+      },
+      "2024": {
+        "period": "20240102~20241230",
+        "pnl": 4418500,
+        "return_pct": 22.09,
+        "trade_days": 70,
+        "win_days": 26,
+        "win_rate_pct": 37.1,
+        "max_drawdown_won": -41243500,
+        "seed_run_fresh": {
+          "end_cash": 1323500,
+          "return_pct": -93.38,
+          "skipped_days": 66
+        }
+      },
+      "2025": {
+        "period": "20250102~20251230",
+        "pnl": -123519500,
+        "return_pct": -617.6,
+        "trade_days": 80,
+        "win_days": 20,
+        "win_rate_pct": 25.0,
+        "max_drawdown_won": -160961500,
+        "seed_run_fresh": {
+          "end_cash": 839000,
+          "return_pct": -95.8,
+          "skipped_days": 59
+        }
+      },
+      "2026": {
+        "period": "20260112~20261029",
+        "pnl": 59303500,
+        "return_pct": 296.52,
+        "trade_days": 59,
+        "win_days": 26,
+        "win_rate_pct": 44.1,
+        "max_drawdown_won": -27982500,
+        "seed_run_fresh": {
+          "end_cash": 79303500,
+          "return_pct": 296.52,
+          "skipped_days": 0
+        }
+      }
+    },
+    "lots_2026": 530
+  },
+  "x4": {
+    "lots": 752,
+    "exits": {
+      "target": 234,
+      "last_close": 377,
+      "stop": 141
+    },
+    "all": {
+      "period": "20230803~20261029",
+      "pnl": 46015500,
+      "return_pct": 230.08,
+      "trade_days": 236,
+      "win_days": 77,
+      "win_rate_pct": 32.6,
+      "max_drawdown_won": -156573500,
+      "seed_run": {
+        "end_cash": 674000,
+        "return_pct": -96.63,
+        "skipped_days": 205
+      }
+    },
+    "years": {
+      "2023": {
+        "period": "20230803~20231228",
+        "pnl": -649500,
+        "return_pct": -3.25,
+        "trade_days": 27,
+        "win_days": 11,
+        "win_rate_pct": 40.7,
+        "max_drawdown_won": -31351000,
+        "seed_run_fresh": {
+          "end_cash": 19350500,
+          "return_pct": -3.25,
+          "skipped_days": 0
+        }
+      },
+      "2024": {
+        "period": "20240102~20241230",
+        "pnl": 21136000,
+        "return_pct": 105.68,
+        "trade_days": 70,
+        "win_days": 24,
+        "win_rate_pct": 34.3,
+        "max_drawdown_won": -35438500,
+        "seed_run_fresh": {
+          "end_cash": 1323500,
+          "return_pct": -93.38,
+          "skipped_days": 66
+        }
+      },
+      "2025": {
+        "period": "20250102~20251230",
+        "pnl": -101342000,
+        "return_pct": -506.71,
+        "trade_days": 80,
+        "win_days": 18,
+        "win_rate_pct": 22.5,
+        "max_drawdown_won": -148169000,
+        "seed_run_fresh": {
+          "end_cash": 279000,
+          "return_pct": -98.61,
+          "skipped_days": 59
+        }
+      },
+      "2026": {
+        "period": "20260112~20261029",
+        "pnl": 126871000,
+        "return_pct": 634.35,
+        "trade_days": 59,
+        "win_days": 24,
+        "win_rate_pct": 40.7,
+        "max_drawdown_won": -28437500,
+        "seed_run_fresh": {
+          "end_cash": 146871000,
+          "return_pct": 634.35,
+          "skipped_days": 0
+        }
+      }
+    },
+    "lots_2026": 530
+  },
+  "x5": {
+    "lots": 752,
+    "exits": {
+      "target": 200,
+      "last_close": 404,
+      "stop": 148
+    },
+    "all": {
+      "period": "20230803~20261029",
+      "pnl": 25010500,
+      "return_pct": 125.05,
+      "trade_days": 236,
+      "win_days": 70,
+      "win_rate_pct": 29.7,
+      "max_drawdown_won": -175689500,
+      "seed_run": {
+        "end_cash": 1541000,
+        "return_pct": -92.3,
+        "skipped_days": 198
+      }
+    },
+    "years": {
+      "2023": {
+        "period": "20230803~20231228",
+        "pnl": 4240500,
+        "return_pct": 21.2,
+        "trade_days": 27,
+        "win_days": 11,
+        "win_rate_pct": 40.7,
+        "max_drawdown_won": -31286000,
+        "seed_run_fresh": {
+          "end_cash": 24240500,
+          "return_pct": 21.2,
+          "skipped_days": 0
+        }
+      },
+      "2024": {
+        "period": "20240102~20241230",
+        "pnl": -8234000,
+        "return_pct": -41.17,
+        "trade_days": 70,
+        "win_days": 23,
+        "win_rate_pct": 32.9,
+        "max_drawdown_won": -31977000,
+        "seed_run_fresh": {
+          "end_cash": 1323500,
+          "return_pct": -93.38,
+          "skipped_days": 66
+        }
+      },
+      "2025": {
+        "period": "20250102~20251230",
+        "pnl": -130084500,
+        "return_pct": -650.42,
+        "trade_days": 80,
+        "win_days": 15,
+        "win_rate_pct": 18.8,
+        "max_drawdown_won": -172559000,
+        "seed_run_fresh": {
+          "end_cash": 777000,
+          "return_pct": -96.11,
+          "skipped_days": 57
+        }
+      },
+      "2026": {
+        "period": "20260112~20261029",
+        "pnl": 159088500,
+        "return_pct": 795.44,
+        "trade_days": 59,
+        "win_days": 21,
+        "win_rate_pct": 35.6,
+        "max_drawdown_won": -28959500,
+        "seed_run_fresh": {
+          "end_cash": 179088500,
+          "return_pct": 795.44,
+          "skipped_days": 0
+        }
+      }
+    },
+    "lots_2026": 530
+  }
+}

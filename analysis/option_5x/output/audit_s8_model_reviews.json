@@ -1,0 +1,38 @@
+{
+  "checked_on_kst": "2026-11-22",
+  "reviewers": [
+    {
+      "model": "GPT 6.2 Astra",
+      "scope": "Read-only temporal-causality review, synthetic reproductions, selected raw examples; not a full independent raw replay.",
+      "confirmed_findings": [
+        "next-bar entry after completed close",
+        "closest-P0 is not strike-defined ATM",
+        "current-bar final volume cannot establish open liquidity",
+        "full-day two-bar loader filter can change morning pair eligibility",
+        "entry-bar exit omission",
+        "gap stop outside observed range",
+        "float MA boundary",
+        "principal-only sizing versus fee-inclusive budget"
+      ]
+    },
+    {
+      "model": "GPT 6.1 Sol",
+      "scope": "Independent stdlib raw parser and replay; no production strategy/loader calls. All 297 stored dates and 5328 saved execution rows.",
+      "output": "audit_s8_independent_execution.json",
+      "replay_mismatches": 0,
+      "caveats": [
+        "Exact saved replay reproduces production float evaluation order; it does not validate live execution.",
+        "Decimal budget tracing only for 20260914; no full-period Decimal alternative backtest.",
+        "True ATM strike choice not independently reconstructed."
+      ]
+    }
+  ],
+  "primary_work": [
+    "Controlled same-dataset changes in timing, gap anchor, selection policy and execution assumptions.",
+    "Exact buy/sell lot matching for net realized PnL; API, browser CSV and supplied CSV copy.",
+    "Original operational CSV hashes and trading rules preserved."
+  ],
+  "additional_model_note": "Supplementary local model snippets were not counted as a complete independent review.",
+  "raw_audit": "audit_s8_independent_execution.json",
+  "controlled_experiments": "audit_s8_research_differences.json"
+}

@@ -1,0 +1,17 @@
+{
+  "cases": 447,
+  "records": 1788,
+  "fills": 6600,
+  "buyFills": 3300,
+  "ma120BuyFills": 1128,
+  "ma120Signals": 820,
+  "csvRows": 6600,
+  "oppositeSignals": 447,
+  "errors": [],
+  "dataRevisions": {
+    "S8-v1.2": "646103c30fa3052f",
+    "S8-v1.3": "ad2be28a13c90b88",
+    "S8-v1.4": "eb26d607ef63b0c9",
+    "S8-v1.5": "53c4db7715083877"
+  }
+}

@@ -1,0 +1,1717 @@
+{
+  "expiry_days": 297,
+  "period": [
+    "20230803",
+    "20261029"
+  ],
+  "seed": 20000000,
+  "source_hashes": {
+    "strategy8_v02_x2_daily.csv": "6f61e8da3d8f9e7da48cea4e28114ff697b4c51c7eacbd8d64ffbf9665aea876",
+    "strategy8_v03_x3_daily.csv": "9bd75c00893d94b24a7dab4a459e5deb4787219814f8ab321a7c00951cff55aa",
+    "strategy8_v04_x4_daily.csv": "155996111595c9963b8c8d1181a38d10a767f486f9b89cabff77826abd2f0442",
+    "strategy9_v02_samebar_x2_daily.csv": "570502a63ad2372e54680a5f1dcfe655f8986da19787b45f319c4160f4563b1f",
+    "strategy9_v03_samebar_x3_daily.csv": "c721a2ff312b4d099578d04aa2677d69743f18ea7555deda9abce917079df33b",
+    "strategy9_v04_samebar_x4_daily.csv": "5e645b9be5976e68bbc49300c8d230ab0a331cbabc67b9f935b44e91d42757a7"
+  },
+  "checks": {
+    "current_entry_mismatches": [],
+    "saved_pnl_mismatches": []
+  },
+  "scenarios": {
+    "legacy_samebar_close_anchor": {
+      "overall": {
+        "x2": {
+          "pnl": 181633000,
+          "return_pct": 908.165
+        },
+        "x3": {
+          "pnl": 150888000,
+          "return_pct": 754.44
+        },
+        "x4": {
+          "pnl": 272081750,
+          "return_pct": 1360.40875
+        }
+      },
+      "years": {
+        "2023": {
+          "x2": {
+            "pnl": 16247250,
+            "positions": 28,
+            "trade_days": 24,
+            "wins": 10,
+            "return_pct": 81.23625
+          },
+          "x3": {
+            "pnl": 25192250,
+            "positions": 28,
+            "trade_days": 24,
+            "wins": 8,
+            "return_pct": 125.96125
+          },
+          "x4": {
+            "pnl": 29019750,
+            "positions": 28,
+            "trade_days": 24,
+            "wins": 8,
+            "return_pct": 145.09875
+          }
+        },
+        "2024": {
+          "x2": {
+            "pnl": 48544750,
+            "positions": 90,
+            "trade_days": 74,
+            "wins": 30,
+            "return_pct": 242.72375
+          },
+          "x3": {
+            "pnl": 35532250,
+            "positions": 90,
+            "trade_days": 74,
+            "wins": 18,
+            "return_pct": 177.66125
+          },
+          "x4": {
+            "pnl": 99494750,
+            "positions": 90,
+            "trade_days": 74,
+            "wins": 18,
+            "return_pct": 497.47375
+          }
+        },
+        "2025": {
+          "x2": {
+            "pnl": 54682500,
+            "positions": 112,
+            "trade_days": 81,
+            "wins": 33,
+            "return_pct": 273.4125
+          },
+          "x3": {
+            "pnl": -9122500,
+            "positions": 112,
+            "trade_days": 81,
+            "wins": 18,
+            "return_pct": -45.6125
+          },
+          "x4": {
+            "pnl": -25082500,
+            "positions": 112,
+            "trade_days": 81,
+            "wins": 15,
+            "return_pct": -125.4125
+          }
+        },
+        "2026": {
+          "x2": {
+            "pnl": 62158500,
+            "positions": 484,
+            "trade_days": 69,
+            "wins": 31,
+            "return_pct": 310.79249999999996
+          },
+          "x3": {
+            "pnl": 99286000,
+            "positions": 484,
+            "trade_days": 69,
+            "wins": 24,
+            "return_pct": 496.42999999999995
+          },
+          "x4": {
+            "pnl": 168649750,
+            "positions": 484,
+            "trade_days": 69,
+            "wins": 22,
+            "return_pct": 843.2487500000001
+          }
+        }
+      }
+    },
+    "legacy_nextbar_close_anchor": {
+      "overall": {
+        "x2": {
+          "pnl": 29172750,
+          "return_pct": 145.86375
+        },
+        "x3": {
+          "pnl": 5837750,
+          "return_pct": 29.188750000000002
+        },
+        "x4": {
+          "pnl": 92045250,
+          "return_pct": 460.22625
+        }
+      },
+      "years": {
+        "2023": {
+          "x2": {
+            "pnl": 11036000,
+            "positions": 31,
+            "trade_days": 24,
+            "wins": 10,
+            "return_pct": 55.17999999999999
+          },
+          "x3": {
+            "pnl": 15423500,
+            "positions": 31,
+            "trade_days": 24,
+            "wins": 8,
+            "return_pct": 77.1175
+          },
+          "x4": {
+            "pnl": 18226000,
+            "positions": 31,
+            "trade_days": 24,
+            "wins": 8,
+            "return_pct": 91.13
+          }
+        },
+        "2024": {
+          "x2": {
+            "pnl": -7901500,
+            "positions": 94,
+            "trade_days": 73,
+            "wins": 23,
+            "return_pct": -39.5075
+          },
+          "x3": {
+            "pnl": 7723500,
+            "positions": 94,
+            "trade_days": 73,
+            "wins": 16,
+            "return_pct": 38.6175
+          },
+          "x4": {
+            "pnl": 67317250,
+            "positions": 94,
+            "trade_days": 73,
+            "wins": 16,
+            "return_pct": 336.58625
+          }
+        },
+        "2025": {
+          "x2": {
+            "pnl": -4542500,
+            "positions": 116,
+            "trade_days": 81,
+            "wins": 27,
+            "return_pct": -22.7125
+          },
+          "x3": {
+            "pnl": -79446250,
+            "positions": 116,
+            "trade_days": 81,
+            "wins": 14,
+            "return_pct": -397.23125
+          },
+          "x4": {
+            "pnl": -92206250,
+            "positions": 116,
+            "trade_days": 81,
+            "wins": 12,
+            "return_pct": -461.03125
+          }
+        },
+        "2026": {
+          "x2": {
+            "pnl": 30580750,
+            "positions": 502,
+            "trade_days": 69,
+            "wins": 27,
+            "return_pct": 152.90375
+          },
+          "x3": {
+            "pnl": 62137000,
+            "positions": 502,
+            "trade_days": 69,
+            "wins": 22,
+            "return_pct": 310.685
+          },
+          "x4": {
+            "pnl": 98708250,
+            "positions": 502,
+            "trade_days": 69,
+            "wins": 19,
+            "return_pct": 493.54125
+          }
+        }
+      }
+    },
+    "legacy_nextbar_open_anchor": {
+      "overall": {
+        "x2": {
+          "pnl": 11771250,
+          "return_pct": 58.856249999999996
+        },
+        "x3": {
+          "pnl": -15838750,
+          "return_pct": -79.19375
+        },
+        "x4": {
+          "pnl": 74758750,
+          "return_pct": 373.79375
+        }
+      },
+      "years": {
+        "2023": {
+          "x2": {
+            "pnl": 8909000,
+            "positions": 33,
+            "trade_days": 25,
+            "wins": 11,
+            "return_pct": 44.545
+          },
+          "x3": {
+            "pnl": 14001500,
+            "positions": 33,
+            "trade_days": 25,
+            "wins": 9,
+            "return_pct": 70.0075
+          },
+          "x4": {
+            "pnl": 16386500,
+            "positions": 33,
+            "trade_days": 25,
+            "wins": 9,
+            "return_pct": 81.93249999999999
+          }
+        },
+        "2024": {
+          "x2": {
+            "pnl": 16433000,
+            "positions": 87,
+            "trade_days": 70,
+            "wins": 25,
+            "return_pct": 82.16499999999999
+          },
+          "x3": {
+            "pnl": 24176750,
+            "positions": 87,
+            "trade_days": 70,
+            "wins": 17,
+            "return_pct": 120.88375
+          },
+          "x4": {
+            "pnl": 71785500,
+            "positions": 87,
+            "trade_days": 70,
+            "wins": 17,
+            "return_pct": 358.9275
+          }
+        },
+        "2025": {
+          "x2": {
+            "pnl": -33772500,
+            "positions": 118,
+            "trade_days": 80,
+            "wins": 23,
+            "return_pct": -168.8625
+          },
+          "x3": {
+            "pnl": -104748750,
+            "positions": 118,
+            "trade_days": 80,
+            "wins": 11,
+            "return_pct": -523.7437500000001
+          },
+          "x4": {
+            "pnl": -104396250,
+            "positions": 118,
+            "trade_days": 80,
+            "wins": 10,
+            "return_pct": -521.9812499999999
+          }
+        },
+        "2026": {
+          "x2": {
+            "pnl": 20201750,
+            "positions": 505,
+            "trade_days": 69,
+            "wins": 25,
+            "return_pct": 101.00875
+          },
+          "x3": {
+            "pnl": 50731750,
+            "positions": 505,
+            "trade_days": 69,
+            "wins": 19,
+            "return_pct": 253.65875
+          },
+          "x4": {
+            "pnl": 90983000,
+            "positions": 505,
+            "trade_days": 69,
+            "wins": 17,
+            "return_pct": 454.915
+          }
+        }
+      }
+    },
+    "paired_nextbar_close_anchor": {
+      "overall": {
+        "x2": {
+          "pnl": 27383750,
+          "return_pct": 136.91875
+        },
+        "x3": {
+          "pnl": -49817500,
+          "return_pct": -249.0875
+        },
+        "x4": {
+          "pnl": 37797500,
+          "return_pct": 188.9875
+        }
+      },
+      "years": {
+        "2023": {
+          "x2": {
+            "pnl": 16096250,
+            "positions": 33,
+            "trade_days": 24,
+            "wins": 11,
+            "return_pct": 80.48125
+          },
+          "x3": {
+            "pnl": 10368750,
+            "positions": 33,
+            "trade_days": 24,
+            "wins": 8,
+            "return_pct": 51.84375
+          },
+          "x4": {
+            "pnl": 13171250,
+            "positions": 33,
+            "trade_days": 24,
+            "wins": 8,
+            "return_pct": 65.85625
+          }
+        },
+        "2024": {
+          "x2": {
+            "pnl": -12646750,
+            "positions": 91,
+            "trade_days": 74,
+            "wins": 23,
+            "return_pct": -63.23375
+          },
+          "x3": {
+            "pnl": -1966750,
+            "positions": 91,
+            "trade_days": 74,
+            "wins": 17,
+            "return_pct": -9.83375
+          },
+          "x4": {
+            "pnl": 47472000,
+            "positions": 91,
+            "trade_days": 74,
+            "wins": 17,
+            "return_pct": 237.36
+          }
+        },
+        "2025": {
+          "x2": {
+            "pnl": 39931500,
+            "positions": 103,
+            "trade_days": 82,
+            "wins": 33,
+            "return_pct": 199.6575
+          },
+          "x3": {
+            "pnl": -35319750,
+            "positions": 103,
+            "trade_days": 82,
+            "wins": 17,
+            "return_pct": -176.59875
+          },
+          "x4": {
+            "pnl": -14044750,
+            "positions": 103,
+            "trade_days": 82,
+            "wins": 16,
+            "return_pct": -70.22375
+          }
+        },
+        "2026": {
+          "x2": {
+            "pnl": -15997250,
+            "positions": 630,
+            "trade_days": 71,
+            "wins": 22,
+            "return_pct": -79.98625
+          },
+          "x3": {
+            "pnl": -22899750,
+            "positions": 630,
+            "trade_days": 71,
+            "wins": 16,
+            "return_pct": -114.49875
+          },
+          "x4": {
+            "pnl": -8801000,
+            "positions": 630,
+            "trade_days": 71,
+            "wins": 13,
+            "return_pct": -44.005
+          }
+        }
+      }
+    },
+    "current_paired_nextbar_open_anchor": {
+      "overall": {
+        "x2": {
+          "pnl": 27926750,
+          "return_pct": 139.63375
+        },
+        "x3": {
+          "pnl": -30154500,
+          "return_pct": -150.7725
+        },
+        "x4": {
+          "pnl": 50599250,
+          "return_pct": 252.99624999999997
+        }
+      },
+      "years": {
+        "2023": {
+          "x2": {
+            "pnl": 7666500,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 12,
+            "return_pct": 38.3325
+          },
+          "x3": {
+            "pnl": 4909000,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 24.545
+          },
+          "x4": {
+            "pnl": 7039000,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 35.195
+          }
+        },
+        "2024": {
+          "x2": {
+            "pnl": 11841750,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 25,
+            "return_pct": 59.20875
+          },
+          "x3": {
+            "pnl": 21433000,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 18,
+            "return_pct": 107.16499999999999
+          },
+          "x4": {
+            "pnl": 46851750,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 17,
+            "return_pct": 234.25875
+          }
+        },
+        "2025": {
+          "x2": {
+            "pnl": 20656000,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 30,
+            "return_pct": 103.28
+          },
+          "x3": {
+            "pnl": -33034000,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 16,
+            "return_pct": -165.17
+          },
+          "x4": {
+            "pnl": -6552750,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 15,
+            "return_pct": -32.76375
+          }
+        },
+        "2026": {
+          "x2": {
+            "pnl": -12237500,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 23,
+            "return_pct": -61.18749999999999
+          },
+          "x3": {
+            "pnl": -23462500,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 15,
+            "return_pct": -117.3125
+          },
+          "x4": {
+            "pnl": 3261250,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 14,
+            "return_pct": 16.30625
+          }
+        }
+      }
+    },
+    "paired_samebar_open_anchor": {
+      "overall": {
+        "x2": {
+          "pnl": 92493000,
+          "return_pct": 462.465
+        },
+        "x3": {
+          "pnl": 118981750,
+          "return_pct": 594.90875
+        },
+        "x4": {
+          "pnl": 130565500,
+          "return_pct": 652.8275
+        }
+      },
+      "years": {
+        "2023": {
+          "x2": {
+            "pnl": 22757000,
+            "positions": 33,
+            "trade_days": 27,
+            "wins": 13,
+            "return_pct": 113.785
+          },
+          "x3": {
+            "pnl": 41079500,
+            "positions": 33,
+            "trade_days": 27,
+            "wins": 11,
+            "return_pct": 205.39749999999998
+          },
+          "x4": {
+            "pnl": 19762000,
+            "positions": 33,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 98.81
+          }
+        },
+        "2024": {
+          "x2": {
+            "pnl": 44679250,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 28,
+            "return_pct": 223.39625
+          },
+          "x3": {
+            "pnl": 39566750,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 18,
+            "return_pct": 197.83375
+          },
+          "x4": {
+            "pnl": 80259250,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 17,
+            "return_pct": 401.29625000000004
+          }
+        },
+        "2025": {
+          "x2": {
+            "pnl": 34303750,
+            "positions": 111,
+            "trade_days": 83,
+            "wins": 31,
+            "return_pct": 171.51875
+          },
+          "x3": {
+            "pnl": 38340000,
+            "positions": 111,
+            "trade_days": 83,
+            "wins": 20,
+            "return_pct": 191.70000000000002
+          },
+          "x4": {
+            "pnl": 5881250,
+            "positions": 111,
+            "trade_days": 83,
+            "wins": 16,
+            "return_pct": 29.40625
+          }
+        },
+        "2026": {
+          "x2": {
+            "pnl": -9247000,
+            "positions": 663,
+            "trade_days": 71,
+            "wins": 24,
+            "return_pct": -46.235
+          },
+          "x3": {
+            "pnl": -4500,
+            "positions": 663,
+            "trade_days": 71,
+            "wins": 17,
+            "return_pct": -0.0225
+          },
+          "x4": {
+            "pnl": 24663000,
+            "positions": 663,
+            "trade_days": 71,
+            "wins": 13,
+            "return_pct": 123.315
+          }
+        }
+      }
+    },
+    "paired_ma5_cross": {
+      "overall": {
+        "x2": {
+          "pnl": 22714000,
+          "return_pct": 113.57
+        },
+        "x3": {
+          "pnl": 3906500,
+          "return_pct": 19.5325
+        },
+        "x4": {
+          "pnl": 73404000,
+          "return_pct": 367.02
+        }
+      },
+      "years": {
+        "2023": {
+          "x2": {
+            "pnl": -1214250,
+            "positions": 24,
+            "trade_days": 19,
+            "wins": 8,
+            "return_pct": -6.07125
+          },
+          "x3": {
+            "pnl": 1253250,
+            "positions": 24,
+            "trade_days": 19,
+            "wins": 7,
+            "return_pct": 6.266249999999999
+          },
+          "x4": {
+            "pnl": 10575750,
+            "positions": 24,
+            "trade_days": 19,
+            "wins": 7,
+            "return_pct": 52.87875
+          }
+        },
+        "2024": {
+          "x2": {
+            "pnl": 17679000,
+            "positions": 79,
+            "trade_days": 62,
+            "wins": 24,
+            "return_pct": 88.395
+          },
+          "x3": {
+            "pnl": 19687750,
+            "positions": 79,
+            "trade_days": 62,
+            "wins": 18,
+            "return_pct": 98.43875
+          },
+          "x4": {
+            "pnl": 32072750,
+            "positions": 79,
+            "trade_days": 62,
+            "wins": 18,
+            "return_pct": 160.36375
+          }
+        },
+        "2025": {
+          "x2": {
+            "pnl": 14712500,
+            "positions": 93,
+            "trade_days": 70,
+            "wins": 25,
+            "return_pct": 73.5625
+          },
+          "x3": {
+            "pnl": -5740000,
+            "positions": 93,
+            "trade_days": 70,
+            "wins": 15,
+            "return_pct": -28.7
+          },
+          "x4": {
+            "pnl": 2871250,
+            "positions": 93,
+            "trade_days": 70,
+            "wins": 14,
+            "return_pct": 14.356250000000001
+          }
+        },
+        "2026": {
+          "x2": {
+            "pnl": -8463250,
+            "positions": 641,
+            "trade_days": 71,
+            "wins": 23,
+            "return_pct": -42.31625
+          },
+          "x3": {
+            "pnl": -11294500,
+            "positions": 641,
+            "trade_days": 71,
+            "wins": 16,
+            "return_pct": -56.472500000000004
+          },
+          "x4": {
+            "pnl": 27884250,
+            "positions": 641,
+            "trade_days": 71,
+            "wins": 14,
+            "return_pct": 139.42125000000001
+          }
+        }
+      }
+    },
+    "sensitivity_fill_inside_ohlc": {
+      "overall": {
+        "x2": {
+          "pnl": 62120250,
+          "return_pct": 310.60125
+        },
+        "x3": {
+          "pnl": -3059750,
+          "return_pct": -15.29875
+        },
+        "x4": {
+          "pnl": 84301500,
+          "return_pct": 421.5075
+        }
+      },
+      "years": {
+        "2023": {
+          "x2": {
+            "pnl": 8190500,
+            "positions": 35,
+            "trade_days": 27,
+            "wins": 12,
+            "return_pct": 40.9525
+          },
+          "x3": {
+            "pnl": 5453000,
+            "positions": 35,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 27.265
+          },
+          "x4": {
+            "pnl": 7603000,
+            "positions": 35,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 38.015
+          }
+        },
+        "2024": {
+          "x2": {
+            "pnl": 13756000,
+            "positions": 82,
+            "trade_days": 70,
+            "wins": 25,
+            "return_pct": 68.78
+          },
+          "x3": {
+            "pnl": 26472250,
+            "positions": 82,
+            "trade_days": 70,
+            "wins": 18,
+            "return_pct": 132.36125
+          },
+          "x4": {
+            "pnl": 64258500,
+            "positions": 82,
+            "trade_days": 70,
+            "wins": 17,
+            "return_pct": 321.29249999999996
+          }
+        },
+        "2025": {
+          "x2": {
+            "pnl": 41314250,
+            "positions": 107,
+            "trade_days": 82,
+            "wins": 33,
+            "return_pct": 206.57125000000002
+          },
+          "x3": {
+            "pnl": -25673250,
+            "positions": 107,
+            "trade_days": 82,
+            "wins": 17,
+            "return_pct": -128.36624999999998
+          },
+          "x4": {
+            "pnl": 848000,
+            "positions": 107,
+            "trade_days": 82,
+            "wins": 16,
+            "return_pct": 4.24
+          }
+        },
+        "2026": {
+          "x2": {
+            "pnl": -1140500,
+            "positions": 585,
+            "trade_days": 71,
+            "wins": 25,
+            "return_pct": -5.7025
+          },
+          "x3": {
+            "pnl": -9311750,
+            "positions": 585,
+            "trade_days": 71,
+            "wins": 16,
+            "return_pct": -46.558749999999996
+          },
+          "x4": {
+            "pnl": 11592000,
+            "positions": 585,
+            "trade_days": 71,
+            "wins": 14,
+            "return_pct": 57.96
+          }
+        }
+      }
+    },
+    "sensitivity_prior_volume_cap": {
+      "overall": {
+        "x2": {
+          "pnl": 32453750,
+          "return_pct": 162.26875
+        },
+        "x3": {
+          "pnl": -20686250,
+          "return_pct": -103.43124999999999
+        },
+        "x4": {
+          "pnl": 54541250,
+          "return_pct": 272.70625
+        }
+      },
+      "years": {
+        "2023": {
+          "x2": {
+            "pnl": 7666500,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 12,
+            "return_pct": 38.3325
+          },
+          "x3": {
+            "pnl": 4909000,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 24.545
+          },
+          "x4": {
+            "pnl": 7039000,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 35.195
+          }
+        },
+        "2024": {
+          "x2": {
+            "pnl": 11856750,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 25,
+            "return_pct": 59.283750000000005
+          },
+          "x3": {
+            "pnl": 21448000,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 18,
+            "return_pct": 107.24000000000001
+          },
+          "x4": {
+            "pnl": 46866750,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 17,
+            "return_pct": 234.33375
+          }
+        },
+        "2025": {
+          "x2": {
+            "pnl": 18473000,
+            "positions": 118,
+            "trade_days": 82,
+            "wins": 30,
+            "return_pct": 92.365
+          },
+          "x3": {
+            "pnl": -33887000,
+            "positions": 118,
+            "trade_days": 82,
+            "wins": 16,
+            "return_pct": -169.435
+          },
+          "x4": {
+            "pnl": -7485750,
+            "positions": 118,
+            "trade_days": 82,
+            "wins": 15,
+            "return_pct": -37.42875
+          }
+        },
+        "2026": {
+          "x2": {
+            "pnl": -5542500,
+            "positions": 712,
+            "trade_days": 71,
+            "wins": 25,
+            "return_pct": -27.712500000000002
+          },
+          "x3": {
+            "pnl": -13156250,
+            "positions": 712,
+            "trade_days": 71,
+            "wins": 17,
+            "return_pct": -65.78125
+          },
+          "x4": {
+            "pnl": 8121250,
+            "positions": 712,
+            "trade_days": 71,
+            "wins": 15,
+            "return_pct": 40.60625
+          }
+        }
+      }
+    },
+    "sensitivity_budget_includes_fees": {
+      "overall": {
+        "x2": {
+          "pnl": 27864500,
+          "return_pct": 139.3225
+        },
+        "x3": {
+          "pnl": -30920500,
+          "return_pct": -154.6025
+        },
+        "x4": {
+          "pnl": 49318250,
+          "return_pct": 246.59125
+        }
+      },
+      "years": {
+        "2023": {
+          "x2": {
+            "pnl": 7706500,
+            "positions": 38,
+            "trade_days": 27,
+            "wins": 12,
+            "return_pct": 38.5325
+          },
+          "x3": {
+            "pnl": 4949000,
+            "positions": 38,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 24.745
+          },
+          "x4": {
+            "pnl": 7079000,
+            "positions": 38,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 35.394999999999996
+          }
+        },
+        "2024": {
+          "x2": {
+            "pnl": 11695000,
+            "positions": 87,
+            "trade_days": 70,
+            "wins": 25,
+            "return_pct": 58.475
+          },
+          "x3": {
+            "pnl": 21006250,
+            "positions": 87,
+            "trade_days": 70,
+            "wins": 18,
+            "return_pct": 105.03125
+          },
+          "x4": {
+            "pnl": 46145000,
+            "positions": 87,
+            "trade_days": 70,
+            "wins": 17,
+            "return_pct": 230.72499999999997
+          }
+        },
+        "2025": {
+          "x2": {
+            "pnl": 20802000,
+            "positions": 121,
+            "trade_days": 82,
+            "wins": 30,
+            "return_pct": 104.01
+          },
+          "x3": {
+            "pnl": -33169250,
+            "positions": 121,
+            "trade_days": 82,
+            "wins": 15,
+            "return_pct": -165.84625
+          },
+          "x4": {
+            "pnl": -6780500,
+            "positions": 121,
+            "trade_days": 82,
+            "wins": 14,
+            "return_pct": -33.9025
+          }
+        },
+        "2026": {
+          "x2": {
+            "pnl": -12339000,
+            "positions": 663,
+            "trade_days": 71,
+            "wins": 23,
+            "return_pct": -61.695
+          },
+          "x3": {
+            "pnl": -23706500,
+            "positions": 663,
+            "trade_days": 71,
+            "wins": 15,
+            "return_pct": -118.5325
+          },
+          "x4": {
+            "pnl": 2874750,
+            "positions": 663,
+            "trade_days": 71,
+            "wins": 14,
+            "return_pct": 14.37375
+          }
+        }
+      }
+    },
+    "sensitivity_include_singlebar_current_universe": {
+      "overall": {
+        "x2": {
+          "pnl": 27926750,
+          "return_pct": 139.63375
+        },
+        "x3": {
+          "pnl": -30154500,
+          "return_pct": -150.7725
+        },
+        "x4": {
+          "pnl": 50599250,
+          "return_pct": 252.99624999999997
+        }
+      },
+      "years": {
+        "2023": {
+          "x2": {
+            "pnl": 7666500,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 12,
+            "return_pct": 38.3325
+          },
+          "x3": {
+            "pnl": 4909000,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 24.545
+          },
+          "x4": {
+            "pnl": 7039000,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 35.195
+          }
+        },
+        "2024": {
+          "x2": {
+            "pnl": 11841750,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 25,
+            "return_pct": 59.20875
+          },
+          "x3": {
+            "pnl": 21433000,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 18,
+            "return_pct": 107.16499999999999
+          },
+          "x4": {
+            "pnl": 46851750,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 17,
+            "return_pct": 234.25875
+          }
+        },
+        "2025": {
+          "x2": {
+            "pnl": 20656000,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 30,
+            "return_pct": 103.28
+          },
+          "x3": {
+            "pnl": -33034000,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 16,
+            "return_pct": -165.17
+          },
+          "x4": {
+            "pnl": -6552750,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 15,
+            "return_pct": -32.76375
+          }
+        },
+        "2026": {
+          "x2": {
+            "pnl": -12237500,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 23,
+            "return_pct": -61.18749999999999
+          },
+          "x3": {
+            "pnl": -23462500,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 15,
+            "return_pct": -117.3125
+          },
+          "x4": {
+            "pnl": 3261250,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 14,
+            "return_pct": 16.30625
+          }
+        }
+      }
+    },
+    "sensitivity_ma_boundary_tolerance": {
+      "overall": {
+        "x2": {
+          "pnl": 27926750,
+          "return_pct": 139.63375
+        },
+        "x3": {
+          "pnl": -30154500,
+          "return_pct": -150.7725
+        },
+        "x4": {
+          "pnl": 50599250,
+          "return_pct": 252.99624999999997
+        }
+      },
+      "years": {
+        "2023": {
+          "x2": {
+            "pnl": 7666500,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 12,
+            "return_pct": 38.3325
+          },
+          "x3": {
+            "pnl": 4909000,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 24.545
+          },
+          "x4": {
+            "pnl": 7039000,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 35.195
+          }
+        },
+        "2024": {
+          "x2": {
+            "pnl": 11841750,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 25,
+            "return_pct": 59.20875
+          },
+          "x3": {
+            "pnl": 21433000,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 18,
+            "return_pct": 107.16499999999999
+          },
+          "x4": {
+            "pnl": 46851750,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 17,
+            "return_pct": 234.25875
+          }
+        },
+        "2025": {
+          "x2": {
+            "pnl": 20656000,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 30,
+            "return_pct": 103.28
+          },
+          "x3": {
+            "pnl": -33034000,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 16,
+            "return_pct": -165.17
+          },
+          "x4": {
+            "pnl": -6552750,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 15,
+            "return_pct": -32.76375
+          }
+        },
+        "2026": {
+          "x2": {
+            "pnl": -12237500,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 23,
+            "return_pct": -61.18749999999999
+          },
+          "x3": {
+            "pnl": -23462500,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 15,
+            "return_pct": -117.3125
+          },
+          "x4": {
+            "pnl": 3261250,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 14,
+            "return_pct": 16.30625
+          }
+        }
+      }
+    },
+    "sensitivity_stop_first": {
+      "overall": {
+        "x2": {
+          "pnl": 27926750,
+          "return_pct": 139.63375
+        },
+        "x3": {
+          "pnl": -30154500,
+          "return_pct": -150.7725
+        },
+        "x4": {
+          "pnl": 50599250,
+          "return_pct": 252.99624999999997
+        }
+      },
+      "years": {
+        "2023": {
+          "x2": {
+            "pnl": 7666500,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 12,
+            "return_pct": 38.3325
+          },
+          "x3": {
+            "pnl": 4909000,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 24.545
+          },
+          "x4": {
+            "pnl": 7039000,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 35.195
+          }
+        },
+        "2024": {
+          "x2": {
+            "pnl": 11841750,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 25,
+            "return_pct": 59.20875
+          },
+          "x3": {
+            "pnl": 21433000,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 18,
+            "return_pct": 107.16499999999999
+          },
+          "x4": {
+            "pnl": 46851750,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 17,
+            "return_pct": 234.25875
+          }
+        },
+        "2025": {
+          "x2": {
+            "pnl": 20656000,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 30,
+            "return_pct": 103.28
+          },
+          "x3": {
+            "pnl": -33034000,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 16,
+            "return_pct": -165.17
+          },
+          "x4": {
+            "pnl": -6552750,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 15,
+            "return_pct": -32.76375
+          }
+        },
+        "2026": {
+          "x2": {
+            "pnl": -12237500,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 23,
+            "return_pct": -61.18749999999999
+          },
+          "x3": {
+            "pnl": -23462500,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 15,
+            "return_pct": -117.3125
+          },
+          "x4": {
+            "pnl": 3261250,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 14,
+            "return_pct": 16.30625
+          }
+        }
+      }
+    },
+    "sensitivity_include_entry_bar": {
+      "overall": {
+        "x2": {
+          "pnl": 15536750,
+          "return_pct": 77.68374999999999
+        },
+        "x3": {
+          "pnl": -42623250,
+          "return_pct": -213.11624999999998
+        },
+        "x4": {
+          "pnl": 33391750,
+          "return_pct": 166.95875
+        }
+      },
+      "years": {
+        "2023": {
+          "x2": {
+            "pnl": 7666500,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 12,
+            "return_pct": 38.3325
+          },
+          "x3": {
+            "pnl": 4909000,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 24.545
+          },
+          "x4": {
+            "pnl": 7039000,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 35.195
+          }
+        },
+        "2024": {
+          "x2": {
+            "pnl": 11841750,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 25,
+            "return_pct": 59.20875
+          },
+          "x3": {
+            "pnl": 21433000,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 18,
+            "return_pct": 107.16499999999999
+          },
+          "x4": {
+            "pnl": 46851750,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 17,
+            "return_pct": 234.25875
+          }
+        },
+        "2025": {
+          "x2": {
+            "pnl": 9019750,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 28,
+            "return_pct": 45.098749999999995
+          },
+          "x3": {
+            "pnl": -44074000,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 15,
+            "return_pct": -220.37
+          },
+          "x4": {
+            "pnl": -22587750,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 14,
+            "return_pct": -112.93875
+          }
+        },
+        "2026": {
+          "x2": {
+            "pnl": -12991250,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 23,
+            "return_pct": -64.95625000000001
+          },
+          "x3": {
+            "pnl": -24891250,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 15,
+            "return_pct": -124.45625
+          },
+          "x4": {
+            "pnl": 2088750,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 14,
+            "return_pct": 10.44375
+          }
+        }
+      }
+    },
+    "sensitivity_gap_stop_at_open": {
+      "overall": {
+        "x2": {
+          "pnl": 24141750,
+          "return_pct": 120.70875000000001
+        },
+        "x3": {
+          "pnl": -33964500,
+          "return_pct": -169.82250000000002
+        },
+        "x4": {
+          "pnl": 46774250,
+          "return_pct": 233.87125000000003
+        }
+      },
+      "years": {
+        "2023": {
+          "x2": {
+            "pnl": 7659000,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 12,
+            "return_pct": 38.295
+          },
+          "x3": {
+            "pnl": 4901500,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 24.5075
+          },
+          "x4": {
+            "pnl": 7031500,
+            "positions": 36,
+            "trade_days": 27,
+            "wins": 9,
+            "return_pct": 35.157500000000006
+          }
+        },
+        "2024": {
+          "x2": {
+            "pnl": 10641750,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 25,
+            "return_pct": 53.20875
+          },
+          "x3": {
+            "pnl": 20233000,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 18,
+            "return_pct": 101.16499999999999
+          },
+          "x4": {
+            "pnl": 45651750,
+            "positions": 83,
+            "trade_days": 70,
+            "wins": 17,
+            "return_pct": 228.25875
+          }
+        },
+        "2025": {
+          "x2": {
+            "pnl": 19958500,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 30,
+            "return_pct": 99.79249999999999
+          },
+          "x3": {
+            "pnl": -33731500,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 16,
+            "return_pct": -168.6575
+          },
+          "x4": {
+            "pnl": -7250250,
+            "positions": 109,
+            "trade_days": 82,
+            "wins": 15,
+            "return_pct": -36.25125
+          }
+        },
+        "2026": {
+          "x2": {
+            "pnl": -14117500,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 23,
+            "return_pct": -70.5875
+          },
+          "x3": {
+            "pnl": -25367500,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 15,
+            "return_pct": -126.8375
+          },
+          "x4": {
+            "pnl": 1341250,
+            "positions": 660,
+            "trade_days": 71,
+            "wins": 14,
+            "return_pct": 6.70625
+          }
+        }
+      }
+    }
+  },
+  "sequential_attribution": [
+    {
+      "from": "legacy_samebar_close_anchor",
+      "to": "legacy_nextbar_close_anchor",
+      "overall_delta_pnl": {
+        "x2": -152460250,
+        "x3": -145050250,
+        "x4": -180036500
+      },
+      "2026_delta_pnl": {
+        "x2": -31577750,
+        "x3": -37149000,
+        "x4": -69941500
+      }
+    },
+    {
+      "from": "legacy_nextbar_close_anchor",
+      "to": "legacy_nextbar_open_anchor",
+      "overall_delta_pnl": {
+        "x2": -17401500,
+        "x3": -21676500,
+        "x4": -17286500
+      },
+      "2026_delta_pnl": {
+        "x2": -10379000,
+        "x3": -11405250,
+        "x4": -7725250
+      }
+    },
+    {
+      "from": "legacy_nextbar_open_anchor",
+      "to": "current_paired_nextbar_open_anchor",
+      "overall_delta_pnl": {
+        "x2": 16155500,
+        "x3": -14315750,
+        "x4": -24159500
+      },
+      "2026_delta_pnl": {
+        "x2": -32439250,
+        "x3": -74194250,
+        "x4": -87721750
+      }
+    }
+  ],
+  "interpretation": "Attribution depends on the stated sequence. Legacy ATM is maximum eligible P0, not independently proven true ATM. Sensitivities are not tick-level live results."
+}

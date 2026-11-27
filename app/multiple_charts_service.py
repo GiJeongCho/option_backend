@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import json
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -8,7 +9,7 @@ from typing import Literal
 Band = Literal["low", "premium"]
 CallPut = Literal["ALL", "CALL", "PUT"]
 
-# 표준 배수 래더(프론트 기본 버튼). 사용자 자유 배수도 허용한다.
+# 기존 요약 API의 표준 배수 기준.
 STANDARD_RUNGS: tuple[float, ...] = (2.0, 3.0, 5.0, 10.0)
 
 BAND_FILES: dict[str, str] = {
@@ -120,14 +121,17 @@ class MultipleChartsService:
         call_put: str,
         year_from: str | None,
         year_to: str | None,
+        include_max: bool,
     ) -> list[dict[str, object]]:
         result: list[dict[str, object]] = []
         for row in self._load(band):
             value = float(row["maxMultiple"])
             if value + 1e-9 < multiple_min:
                 continue
-            if multiple_max is not None and value >= multiple_max - 1e-9:
-                continue
+            if multiple_max is not None:
+                outside = value > multiple_max + 1e-9 if include_max else value >= multiple_max - 1e-9
+                if outside:
+                    continue
             if call_put != "ALL" and row["callPut"] != call_put:
                 continue
             year = str(row["year"])
@@ -138,6 +142,44 @@ class MultipleChartsService:
             result.append(row)
         return result
 
+    @staticmethod
+    @lru_cache(maxsize=2)
+    def _load_s1_pairs(
+        path: Path, _revision: tuple[int, int],
+    ) -> dict[tuple[str, str], dict[str, object]]:
+        pairs = {}
+        with path.open(encoding="utf-8") as stream:
+            for day in map(json.loads, stream):
+                candidates = {row["code"]: row for row in day["candidates"]}
+                for code, row in candidates.items():
+                    opposite = candidates.get(row["opposite"])
+                    if opposite is None:
+                        continue
+                    pairs[day["expiry_date"], code] = {
+                        "code": opposite["code"],
+                        "ownP0": row["p0"] / 100,
+                        "p0": opposite["p0"] / 100,
+                        "halfMinute": opposite["own_half"],
+                    }
+        return pairs
+
+    def _with_s1_pairs(self, rows: list[dict[str, object]]) -> list[dict[str, object]]:
+        path = self.output_dir / "strategy1_main_candidate_trace.jsonl"
+        try:
+            stat = path.stat()
+            pairs = self._load_s1_pairs(path, (stat.st_mtime_ns, stat.st_size))
+        except (FileNotFoundError, json.JSONDecodeError):
+            return rows
+
+        items = []
+        for row in rows:
+            code = str(row["code"])
+            pair = pairs.get((str(row["expiryDate"]), code.removeprefix("KR4")))
+            if pair is not None and code.startswith("KR4"):
+                pair = {**pair, "code": f"KR4{pair['code']}"}
+            items.append({**row, "s1Pair": pair})
+        return items
+
     def contracts(
         self,
         multiple_min: float,
@@ -147,13 +189,18 @@ class MultipleChartsService:
         year_from: str | None = None,
         year_to: str | None = None,
         limit: int = 600,
+        *,
+        include_max: bool = False,
     ) -> dict[str, object]:
         if multiple_min < 1.0:
             raise ValueError("배수는 1.0 이상이어야 합니다.")
-        if multiple_max is not None and multiple_max <= multiple_min:
-            raise ValueError("상한 배수는 하한보다 커야 합니다.")
+        if multiple_max is not None:
+            if include_max and multiple_max < multiple_min:
+                raise ValueError("최대 배수는 최소 배수보다 크거나 같아야 합니다.")
+            if not include_max and multiple_max <= multiple_min:
+                raise ValueError("상한 배수는 하한보다 커야 합니다.")
         rows = self._filtered(
-            band, multiple_min, multiple_max, call_put, year_from, year_to
+            band, multiple_min, multiple_max, call_put, year_from, year_to, include_max
         )
         # 최신 만기일을 앞쪽에 둬 탐색 편의를 높인다.
         rows.sort(
@@ -174,7 +221,7 @@ class MultipleChartsService:
             "contractCount": len(rows),
             "expiryDayCount": len(expiry_days),
             "truncated": len(rows) > limit,
-            "contracts": rows[:limit],
+            "contracts": self._with_s1_pairs(rows[:limit]),
         }
 
     def summary(self, band: str = "low") -> dict[str, object]:

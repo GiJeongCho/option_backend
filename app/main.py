@@ -1,23 +1,37 @@
 from __future__ import annotations
 
 import json
+import asyncio
+from datetime import datetime
+from contextlib import asynccontextmanager
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Response, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 
-from .backtest_service import BacktestResultService
 from .data_service import DataNotFoundError, MarketDataService
 from .multiple_charts_service import (
     MultipleChartsDataError,
     MultipleChartsService,
 )
 from .strategy_analysis_service import StrategyAnalysisService
+from .strategy_export import build_strategy_workbook
+from .paper_trading.worker import PaperWorker
+
+
+@asynccontextmanager
+async def lifespan(application):
+    worker=PaperWorker()
+    application.state.paper_worker=worker
+    worker.start()
+    try:yield
+    finally:await worker.close()
 
 
 app = FastAPI(
     title="코스피200 위클리옵션 로컬 차트 API",
     version="0.1.0",
+    lifespan=lifespan,
 )
 app.add_middleware(
     CORSMiddleware,
@@ -33,9 +47,42 @@ app.add_middleware(
 )
 
 service = MarketDataService()
-backtest_service = BacktestResultService()
 strategy_analysis_service = StrategyAnalysisService()
 multiple_charts_service = MultipleChartsService()
+
+
+@app.get('/api/paper/status')
+async def paper_status():
+    worker=getattr(app.state,'paper_worker',None)
+    return worker.snapshot() if worker else PaperWorker().snapshot()
+
+
+@app.get('/api/paper/entry-decisions')
+async def paper_entry_decisions(date: str | None = Query(default=None,pattern=r'^\d{8}$')):
+    if date:
+        try:datetime.strptime(date,'%Y%m%d')
+        except ValueError:raise HTTPException(status_code=400,detail='올바른 조회 날짜를 선택하세요.') from None
+    worker=getattr(app.state,'paper_worker',None)
+    return (worker or PaperWorker()).entry_report(date,limit=None)
+
+
+@app.get('/api/paper/trades')
+async def paper_trades(date: str | None = Query(default=None,pattern=r'^\d{8}$')):
+    if date:
+        try:datetime.strptime(date,'%Y%m%d')
+        except ValueError:raise HTTPException(status_code=400,detail='올바른 거래 날짜를 선택하세요.') from None
+    worker=getattr(app.state,'paper_worker',None)
+    return (worker or PaperWorker()).trade_report(date)
+
+
+@app.websocket('/api/paper/stream')
+async def paper_status_stream(websocket: WebSocket):
+    await websocket.accept()
+    try:
+        while True:
+            await websocket.send_json(await paper_status())
+            await asyncio.sleep(1)
+    except (WebSocketDisconnect,RuntimeError):pass
 
 
 @app.get("/api/health")
@@ -180,46 +227,6 @@ def market_context(
         raise HTTPException(status_code=404, detail=str(error)) from error
 
 
-@app.get("/api/backtest/options")
-def backtest_options() -> dict[str, object]:
-    try:
-        return backtest_service.options()
-    except DataNotFoundError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-
-
-@app.get("/api/backtest/result")
-def backtest_result(
-    premium_range: str = Query(
-        alias="premiumRange", min_length=4, max_length=32
-    ),
-    exit_mode: Literal["time_only", "two_x_all", "runner"] = Query(
-        alias="exitMode"
-    ),
-    liquidity_mode: Literal["next_bar", "volume_10pct"] = Query(
-        alias="liquidityMode"
-    ),
-    start_date: str | None = Query(
-        default=None, alias="startDate", pattern=r"^\d{8}$"
-    ),
-    end_date: str | None = Query(
-        default=None, alias="endDate", pattern=r"^\d{8}$"
-    ),
-) -> dict[str, object]:
-    try:
-        return backtest_service.result(
-            premium_range,
-            exit_mode,
-            liquidity_mode,
-            start_date,
-            end_date,
-        )
-    except ValueError as error:
-        raise HTTPException(status_code=400, detail=str(error)) from error
-    except DataNotFoundError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-
-
 @app.get("/api/multiple-charts/summary")
 def multiple_charts_summary(
     band: Literal["low", "premium"] = "low",
@@ -236,6 +243,9 @@ def multiple_charts_contracts(
     multiple_max: float | None = Query(
         default=None, alias="multipleMax", gt=1.0, le=1000.0
     ),
+    multiple_max_inclusive: float | None = Query(
+        default=None, alias="multipleMaxInclusive", ge=1.0, le=1000.0
+    ),
     call_put: Literal["ALL", "CALL", "PUT"] = Query(
         default="ALL", alias="callPut"
     ),
@@ -251,140 +261,17 @@ def multiple_charts_contracts(
     try:
         return multiple_charts_service.contracts(
             multiple_min,
-            multiple_max,
+            multiple_max_inclusive if multiple_max_inclusive is not None else multiple_max,
             call_put,
             band,
             year_from,
             year_to,
             limit,
+            include_max=multiple_max_inclusive is not None,
         )
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error)) from error
     except MultipleChartsDataError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-
-
-@app.get("/api/strategy-pair/summary")
-def strategy_pair_summary() -> dict[str, object]:
-    """S6 콜·풋 페어(반토막) 전략 백테스트 결과(배수별·연도별·분기)."""
-    path = strategy_analysis_service.output_dir / "strategy6_v01_pair.json"
-    if not path.exists():
-        raise HTTPException(
-            status_code=404,
-            detail="pair strategy result not found",
-        )
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-@app.get("/api/strategy-analysis/strategy-1")
-def strategy_one_analysis() -> dict[str, object]:
-    try:
-        return strategy_analysis_service.strategy_one()
-    except DataNotFoundError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-
-
-@app.get("/api/strategy-analysis/strategy-2")
-def strategy_two_analysis() -> dict[str, object]:
-    try:
-        return strategy_analysis_service.strategy_two()
-    except DataNotFoundError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-
-
-@app.get("/api/strategy-analysis/strategy-2-v02")
-def strategy_two_v02_analysis() -> dict[str, object]:
-    try:
-        return strategy_analysis_service.strategy_two_v02()
-    except DataNotFoundError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-
-
-@app.get("/api/strategy-analysis/strategy-2-v03")
-def strategy_two_v03_analysis() -> dict[str, object]:
-    try:
-        return strategy_analysis_service.strategy_two_v03()
-    except DataNotFoundError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-
-
-@app.get("/api/strategy-analysis/strategy-3")
-def strategy_three_analysis() -> dict[str, object]:
-    try:
-        return strategy_analysis_service.strategy_three()
-    except DataNotFoundError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-
-
-@app.get("/api/strategy-analysis/strategy-3-v02")
-def strategy_three_v02_analysis() -> dict[str, object]:
-    try:
-        return strategy_analysis_service.strategy_three_v02()
-    except DataNotFoundError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-
-
-@app.get("/api/strategy-analysis/strategy-3-v03")
-def strategy_three_v03_analysis() -> dict[str, object]:
-    try:
-        return strategy_analysis_service.strategy_three_v03()
-    except DataNotFoundError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-
-
-@app.get("/api/strategy-analysis/strategy-3-v04")
-def strategy_three_v04_analysis() -> dict[str, object]:
-    try:
-        return strategy_analysis_service.strategy_three_v04()
-    except DataNotFoundError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-
-
-@app.get("/api/strategy-analysis/strategy-4")
-def strategy_four_analysis() -> dict[str, object]:
-    try:
-        return strategy_analysis_service.strategy_four()
-    except DataNotFoundError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-
-
-@app.get("/api/strategy-analysis/strategy-5")
-def strategy_five_analysis() -> dict[str, object]:
-    try:
-        return strategy_analysis_service.strategy_five()
-    except DataNotFoundError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-
-
-@app.get("/api/strategy-analysis/strategy-5-v03")
-def strategy_five_v03_analysis() -> dict[str, object]:
-    try:
-        return strategy_analysis_service.strategy_five_v03()
-    except DataNotFoundError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-
-
-@app.get("/api/strategy-analysis/strategy-5-v04")
-def strategy_five_v04_analysis() -> dict[str, object]:
-    try:
-        return strategy_analysis_service.strategy_five_v04()
-    except DataNotFoundError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-
-
-@app.get("/api/strategy-analysis/strategy-5-v05")
-def strategy_five_v05_analysis() -> dict[str, object]:
-    try:
-        return strategy_analysis_service.strategy_five_v05()
-    except DataNotFoundError as error:
-        raise HTTPException(status_code=404, detail=str(error)) from error
-
-
-@app.get("/api/strategy-analysis/strategy-5-v06")
-def strategy_five_v06_analysis() -> dict[str, object]:
-    try:
-        return strategy_analysis_service.strategy_five_v06()
-    except DataNotFoundError as error:
         raise HTTPException(status_code=404, detail=str(error)) from error
 
 
@@ -396,9 +283,27 @@ def strategy_version_catalog() -> dict[str, object]:
         raise HTTPException(status_code=404, detail=str(error)) from error
 
 
+@app.get("/api/strategy-analysis/export")
+def strategy_export(
+    strategies: str = Query(min_length=1, max_length=1800),
+    year: str | None = Query(default=None, pattern=r"^(ALL|\d{4})$"),
+    start_date: str | None = Query(default=None, pattern=r"^\d{8}$"),
+    end_date: str | None = Query(default=None, pattern=r"^\d{8}$"),
+) -> Response:
+    try:
+        content = build_strategy_workbook(strategy_analysis_service, strategies.split(','), year, start_date, end_date)
+        return Response(content, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        headers={"Content-Disposition": 'attachment; filename="halfcut_reverse_main.xlsx"', "Cache-Control": "no-store"})
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from error
+    except DataNotFoundError as error:
+        raise HTTPException(status_code=404, detail=str(error)) from error
+
+
 @app.get("/api/strategy-analysis/comparison")
 def strategy_version_comparison(
     strategies: str = Query(min_length=1, max_length=4096),
+    year: str | None = Query(default=None, pattern=r"^(ALL|\d{4})$"),
 ) -> dict[str, object]:
     try:
         versions = [
@@ -406,7 +311,7 @@ def strategy_version_comparison(
             for version in strategies.split(",")
             if version.strip()
         ]
-        return strategy_analysis_service.strategy_version_comparison(versions)
+        return strategy_analysis_service.strategy_version_comparison(versions, year=year)
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error)) from error
     except DataNotFoundError as error:
@@ -429,10 +334,12 @@ def strategy_version_logic(
 def strategy_version_detail(
     strategy: str = Query(min_length=1, max_length=32),
     year: str | None = Query(default=None, max_length=8),
+    start_date: str | None = Query(default=None, pattern=r"^\d{8}$"),
+    end_date: str | None = Query(default=None, pattern=r"^\d{8}$"),
 ) -> dict[str, object]:
     try:
         return strategy_analysis_service.strategy_version_detail(
-            strategy, year=year
+            strategy, year=year, start_date=start_date, end_date=end_date
         )
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error)) from error
@@ -490,10 +397,12 @@ def strategy_performance_metrics(
 
 @app.get("/api/strategy-analysis/trade-records")
 def strategy_trade_records(
+    response: Response,
     strategy: str = Query(min_length=1, max_length=32),
     losses_only: bool = True,
 ) -> dict[str, object]:
     try:
+        response.headers["Cache-Control"] = "no-store"
         return strategy_analysis_service.strategy_trade_records(
             strategy, losses_only
         )

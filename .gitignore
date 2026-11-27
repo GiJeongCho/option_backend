@@ -21,6 +21,7 @@ logs/
 *.log
 
 # 비밀키·증권사 계정정보
+/runtime/
 .env
 .env.*
 !.env.example
@@ -68,3 +69,6 @@ Desktop.ini
 *.swp
 *.swo
 *~
+
+**/*gijeongcho_api.text
+**/*Maeng_api.text

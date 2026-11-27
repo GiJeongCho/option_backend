@@ -1,0 +1,126 @@
+{
+  "S10-v0.2": {
+    "total_pnl": 33850000,
+    "return_pct": 169.25,
+    "buy_fills": 825,
+    "years": {
+      "2023": {
+        "pnl": 5680500,
+        "return_pct": 28.402500000000003,
+        "trade_days": 27,
+        "wins": 14
+      },
+      "2024": {
+        "pnl": -16104500,
+        "return_pct": -80.5225,
+        "trade_days": 70,
+        "wins": 32
+      },
+      "2025": {
+        "pnl": -5331500,
+        "return_pct": -26.6575,
+        "trade_days": 82,
+        "wins": 40
+      },
+      "2026": {
+        "pnl": 49605500,
+        "return_pct": 248.02749999999997,
+        "trade_days": 71,
+        "wins": 39
+      }
+    }
+  },
+  "S10-v0.3": {
+    "total_pnl": -39220000,
+    "return_pct": -196.1,
+    "buy_fills": 825,
+    "years": {
+      "2023": {
+        "pnl": 3235500,
+        "return_pct": 16.177500000000002,
+        "trade_days": 27,
+        "wins": 11
+      },
+      "2024": {
+        "pnl": 3940500,
+        "return_pct": 19.7025,
+        "trade_days": 70,
+        "wins": 26
+      },
+      "2025": {
+        "pnl": -129011500,
+        "return_pct": -645.0575,
+        "trade_days": 82,
+        "wins": 19
+      },
+      "2026": {
+        "pnl": 82615500,
+        "return_pct": 413.0775,
+        "trade_days": 71,
+        "wins": 31
+      }
+    }
+  },
+  "S10-v0.4": {
+    "total_pnl": 73215000,
+    "return_pct": 366.07500000000005,
+    "buy_fills": 825,
+    "years": {
+      "2023": {
+        "pnl": -704500,
+        "return_pct": -3.5225,
+        "trade_days": 27,
+        "wins": 11
+      },
+      "2024": {
+        "pnl": 34183000,
+        "return_pct": 170.915,
+        "trade_days": 70,
+        "wins": 24
+      },
+      "2025": {
+        "pnl": -106986500,
+        "return_pct": -534.9325,
+        "trade_days": 82,
+        "wins": 17
+      },
+      "2026": {
+        "pnl": 146723000,
+        "return_pct": 733.615,
+        "trade_days": 71,
+        "wins": 28
+      }
+    }
+  },
+  "S10-v0.5": {
+    "total_pnl": 77102500,
+    "return_pct": 385.5125,
+    "buy_fills": 825,
+    "years": {
+      "2023": {
+        "pnl": 4165500,
+        "return_pct": 20.8275,
+        "trade_days": 27,
+        "wins": 11
+      },
+      "2024": {
+        "pnl": 12118000,
+        "return_pct": 60.589999999999996,
+        "trade_days": 70,
+        "wins": 24
+      },
+      "2025": {
+        "pnl": -135421500,
+        "return_pct": -677.1075,
+        "trade_days": 82,
+        "wins": 14
+      },
+      "2026": {
+        "pnl": 196240500,
+        "return_pct": 981.2025,
+        "trade_days": 71,
+        "wins": 25
+      }
+    }
+  }
+}
