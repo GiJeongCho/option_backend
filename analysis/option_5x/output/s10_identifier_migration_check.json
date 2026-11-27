@@ -1,0 +1,71 @@
+{
+  "migration": "temporary S8-v1 family to separate S10-v0 family",
+  "numeric_results_unchanged": true,
+  "existing_s8_v0_files_unchanged": true,
+  "files": [
+    {
+      "source": "strategy8_v12_spec_x2_daily.csv",
+      "destination": "strategy10_v02_x2_daily.csv",
+      "rows": 297,
+      "source_sha256": "b5e5522334a02bc3a4e86c8ab72c1291984e161007ea59fcc0f0b8eb52d04ca9",
+      "destination_sha256": "147804cfeec0578ff89586ef0f7e116993a40bd8d1686a59484d936ca27bfb6d",
+      "all_fields_except_strategy_identifiers_unchanged": true
+    },
+    {
+      "source": "strategy8_v12_spec_x2_trades.csv",
+      "destination": "strategy10_v02_x2_trades.csv",
+      "rows": 1650,
+      "source_sha256": "646103c30fa3052f7521a94188ad13bdcc362b4ef3c133e0b6849403df205d1a",
+      "destination_sha256": "1ba4766686078592ce1c53165904e5122c547b810493d74001a0ead08856fc15",
+      "all_fields_except_strategy_identifiers_unchanged": true
+    },
+    {
+      "source": "strategy8_v13_spec_x3_daily.csv",
+      "destination": "strategy10_v03_x3_daily.csv",
+      "rows": 297,
+      "source_sha256": "35b4e0cf67cb749dce55714e8b5071e962e5dcdd75b1fb603d365868dfb73e20",
+      "destination_sha256": "f52d5991f90142fe9c5386ae21571465a006deac5110b293785c9c7310171291",
+      "all_fields_except_strategy_identifiers_unchanged": true
+    },
+    {
+      "source": "strategy8_v13_spec_x3_trades.csv",
+      "destination": "strategy10_v03_x3_trades.csv",
+      "rows": 1650,
+      "source_sha256": "ad2be28a13c90b88577d695650c4c8b57c390d6abdc87ad29249cae8e35fbf22",
+      "destination_sha256": "a9f5e9898e0f1a7768cd242ebd2a61ed87e80dfa0751e66e5f2fd67e2bb05c4b",
+      "all_fields_except_strategy_identifiers_unchanged": true
+    },
+    {
+      "source": "strategy8_v14_spec_x4_daily.csv",
+      "destination": "strategy10_v04_x4_daily.csv",
+      "rows": 297,
+      "source_sha256": "989e4dc9c55f75f58445269c82ee16d0f2630a2e7e3c78c2b8861615524f68b9",
+      "destination_sha256": "2119dbf29dc6b09a4dd47236a63c24adc37a859731746fff65b10ccf54a41567",
+      "all_fields_except_strategy_identifiers_unchanged": true
+    },
+    {
+      "source": "strategy8_v14_spec_x4_trades.csv",
+      "destination": "strategy10_v04_x4_trades.csv",
+      "rows": 1650,
+      "source_sha256": "eb26d607ef63b0c9de1b55829cdde4b2977f209ea4dff634638c63b5632654e2",
+      "destination_sha256": "d7610007dd2b33982c01a37be35a515a9603de0f9126860618b74492ce7af2c2",
+      "all_fields_except_strategy_identifiers_unchanged": true
+    },
+    {
+      "source": "strategy8_v15_spec_x5_daily.csv",
+      "destination": "strategy10_v05_x5_daily.csv",
+      "rows": 297,
+      "source_sha256": "fd62ab83a107e661da57274b073a6b4a9f9b4f7f4df293655f29ad66cdd0a422",
+      "destination_sha256": "18a1b0d64edd9e7ac838cfaa03543cd3154f0aa461ef9ea95b7bd5ff88692396",
+      "all_fields_except_strategy_identifiers_unchanged": true
+    },
+    {
+      "source": "strategy8_v15_spec_x5_trades.csv",
+      "destination": "strategy10_v05_x5_trades.csv",
+      "rows": 1650,
+      "source_sha256": "53c4db7715083877f1d7416b5439c32063f46ea689ed8ecfb56bb977e1a8e115",
+      "destination_sha256": "56897b28389eac26ccd1b5ce63efc3bf53229ee100d9cf4a1284269f950f6ac6",
+      "all_fields_except_strategy_identifiers_unchanged": true
+    }
+  ]
+}

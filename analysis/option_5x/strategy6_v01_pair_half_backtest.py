@@ -13,7 +13,7 @@
 - 매수 밴드: P0 0.40~1.20 안의 종목을 '전부' 대상(P0 낮은 것부터).
 - 진입 판단은 판단봉 종가로 수행하고, 실제 주문은 다음 분봉부터 시도:
   종가 < P0 → 다음 분봉부터 지속매수(below_p0) ;
-  종가 >= P0 → 갭보정 120분 이평 상향돌파를 종가로 확인한 다음 분봉부터 매수(ma120_cross).
+  종가 >= P0 → 가격 종가가 갭보정 MA120을 상향돌파한 뒤 다음 분봉부터 매수.
 - 체결: 신호 확인 다음 분봉부터 매 분봉 min(남은예산, 분봉거래량*10%) 만큼만 체결 → 물량 걸리면
   여러 분봉에 걸쳐 '천천히' 매집(11:00까지). 체결가 = 분봉 시가 + 1틱(SLIPPAGE).
 - 손절선 아래 매수 금지(전제조건): 체결가가 이미 0.5*P0 이하면 '꽝'이라 그 분봉 매수 제외
@@ -66,6 +66,7 @@ SIGNAL_FIELDS = (
     "pair_series", "pair_product_kind",
     "ma120_cross_minute", "ma120_cross_close", "ma120_cross_value",
     "order_ready_minute", "ma120_gap_anchor",
+    "ma120_cross_ma5", "ma120_cross_type",
 )
 
 
@@ -126,8 +127,8 @@ def _day_session_closes(contract) -> list[float | None]:
     return values
 
 
-def ma120_for_day(current, prior, *, legacy_close_anchor=False) -> list[float | None]:
-    """갭보정 120분 이평(만기일 세션 분봉에 정렬). prior=전일 grid(또는 None).
+def gap_ma_for_day(current, prior, period, *, legacy_close_anchor=False) -> list[float | None]:
+    """갭보정 period분 이평(만기일 세션 분봉에 정렬). prior=전일 grid(또는 None).
 
     매매로직은 09:00부터만 사용하므로 08:45~08:59(장전 단일가)·야간은 MA 입력에서
     제외한다(야간은 애초에 day 세션만 로드되어 들어오지 않음). 반환 배열은
@@ -156,13 +157,17 @@ def ma120_for_day(current, prior, *, legacy_close_anchor=False) -> list[float | 
     out: list[float | None] = [None] * len(cur_bars)
     for j in range(len(day_closes)):
         end = offset + j
-        if end - MA_PERIOD + 1 < 0:
+        if end - period + 1 < 0:
             continue
-        window = series[end - MA_PERIOD + 1 : end + 1]
+        window = series[end - period + 1 : end + 1]
         if any(v is None for v in window):
             continue
-        out[day_pos[j]] = sum(window) / MA_PERIOD
+        out[day_pos[j]] = sum(window) / period
     return out
+
+
+def ma120_for_day(current, prior, *, legacy_close_anchor=False) -> list[float | None]:
+    return gap_ma_for_day(current, prior, MA_PERIOD, legacy_close_anchor=legacy_close_anchor)
 
 
 def ma_cross_up(contract, ma: list[float | None], start_idx: int) -> int | None:
@@ -190,6 +195,16 @@ def fill_bar(contract, idx: int):
     return base.next_traded_bar(contract, idx, MAX_WAIT)
 
 
+def ma5_cross_up(contract, ma5, ma120, start_idx: int) -> int | None:
+    """MA5·MA120 교차 비교용 헬퍼. 현재 S8 진입에는 사용하지 않는다."""
+    for idx in range(max(start_idx, 1), CUTOFF_IDX + 1):
+        values = (ma5[idx - 1], ma120[idx - 1], ma5[idx], ma120[idx])
+        if contract.bars[idx].traded and all(value is not None for value in values):
+            if ma5[idx - 1] <= ma120[idx - 1] + 1e-9 and ma5[idx] > ma120[idx] + 1e-9:
+                return idx
+    return None
+
+
 # --------------------------------------------------------------------------- #
 # side 매수 사다리 (시점별 분할 체결, 물량 제한이면 천천히)
 # --------------------------------------------------------------------------- #
@@ -208,7 +223,7 @@ def buy_side(
     entry_start는 신호/판단 봉의 인덱스다. 그 봉 종가로 분기를 정하고,
     실제 주문은 반드시 다음 봉부터 시도한다(종가 신호를 같은 봉 시가에 소급 체결하지 않음).
       · entry_start 종가 < P0 → 다음 봉부터 '지속매수'(below_p0).
-      · entry_start 종가 >= P0 → 갭보정 120분 이평 상향돌파를 종가로 확인한
+      · entry_start 종가 >= P0 → 가격 종가가 갭보정 MA120을 상향돌파한 봉을 확인한
         다음 봉부터 매수(ma120_cross).
     트리거 이후 매 분봉 체결수량 = min(남은예산, 분봉거래량*10%) →
       물량이 걸리면 자동으로 여러 분봉에 걸쳐 '천천히' 분할 체결(11:00까지).
@@ -256,6 +271,8 @@ def buy_side(
             "ma120_cross_value": ma_map[code][cross_idx] if cross_idx is not None else "",
             "order_ready_minute": base.SESSION_MINUTES[trigger_idx],
             "ma120_gap_anchor": "first_day_open",
+            "ma120_cross_ma5": "",
+            "ma120_cross_type": "price_ma120" if cross_idx is not None else "",
         }
         plan.append((trigger_idx, code, contract, p0, branch))
     if not plan:
