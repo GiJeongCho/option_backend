@@ -1,0 +1,119 @@
+{
+  "scope": "Read-only; workbook formulas and every S11 lot, raw buy/sell rows; no external official expiry mapping",
+  "workbooks": {
+    "2": {
+      "path": "backend\\test\\하프컷리버스_2배청산_2026_일별거래내역.xlsx",
+      "sha256": "bc9c9e8b9cb19fd42c82af48a53f644d0101643ff81706b8691c7dff3a50dad1",
+      "expected_lots": 530,
+      "actual_lots": 530,
+      "identical_lots": 530,
+      "missing": [],
+      "extra": [],
+      "formula_checks": {
+        "trade_sheet": "거래내역",
+        "daily_sheet": "일별 손익",
+        "trade_range": "A5:N534",
+        "summary_range": "A5:G5",
+        "formula_cells": 3069,
+        "formula_cache_missing": 0,
+        "formula_errors": [],
+        "independent_formula_issues": [],
+        "pnl": 51948500,
+        "return_pct": 259.7425,
+        "buy_principal": 292015000,
+        "fees": 2384000,
+        "trade_days": 59,
+        "fills": 530,
+        "period_start": "20260112",
+        "period_end": "20261029"
+      }
+    },
+    "3": {
+      "path": "backend\\test\\하프컷리버스_3배청산_2026_일별거래내역.xlsx",
+      "sha256": "a453bd712eb72009696931dd6240161af21333978ba5aa62a3a54739beeaafc3",
+      "expected_lots": 530,
+      "actual_lots": 530,
+      "identical_lots": 530,
+      "missing": [],
+      "extra": [],
+      "formula_checks": {
+        "trade_sheet": "거래내역",
+        "daily_sheet": "일별 손익",
+        "trade_range": "A5:N534",
+        "summary_range": "A5:G5",
+        "formula_cells": 3069,
+        "formula_cache_missing": 0,
+        "formula_errors": [],
+        "independent_formula_issues": [],
+        "pnl": 59303500,
+        "return_pct": 296.5175,
+        "buy_principal": 292015000,
+        "fees": 2384000,
+        "trade_days": 59,
+        "fills": 530,
+        "period_start": "20260112",
+        "period_end": "20261029"
+      }
+    },
+    "4": {
+      "path": "backend\\test\\하프컷리버스_4배청산_2026_일별거래내역.xlsx",
+      "sha256": "331c87be58feff62b8fc36145aca3716f278bb4781631755d294ab29ccb62adc",
+      "expected_lots": 530,
+      "actual_lots": 530,
+      "identical_lots": 530,
+      "missing": [],
+      "extra": [],
+      "formula_checks": {
+        "trade_sheet": "거래내역",
+        "daily_sheet": "일별 손익",
+        "trade_range": "A5:N534",
+        "summary_range": "A5:G5",
+        "formula_cells": 3069,
+        "formula_cache_missing": 0,
+        "formula_errors": [],
+        "independent_formula_issues": [],
+        "pnl": 126871000,
+        "return_pct": 634.355,
+        "buy_principal": 292015000,
+        "fees": 2384000,
+        "trade_days": 59,
+        "fills": 530,
+        "period_start": "20260112",
+        "period_end": "20261029"
+      }
+    },
+    "5": {
+      "path": "backend\\test\\하프컷리버스_5배청산_2026_일별거래내역.xlsx",
+      "sha256": "f923f0cfd3ce421e82455f914f724d5c408fbaefb8405e9f0ead5255f200a4c7",
+      "expected_lots": 530,
+      "actual_lots": 530,
+      "identical_lots": 530,
+      "missing": [],
+      "extra": [],
+      "formula_checks": {
+        "trade_sheet": "거래내역",
+        "daily_sheet": "일별 손익",
+        "trade_range": "A5:N534",
+        "summary_range": "A5:G5",
+        "formula_cells": 3069,
+        "formula_cache_missing": 0,
+        "formula_errors": [],
+        "independent_formula_issues": [],
+        "pnl": 159088500,
+        "return_pct": 795.4425,
+        "buy_principal": 292015000,
+        "fees": 2384000,
+        "trade_days": 59,
+        "fills": 530,
+        "period_start": "20260112",
+        "period_end": "20261029"
+      }
+    }
+  },
+  "raw_execution": {
+    "lots_verified": 3008,
+    "source_csv_files": 236,
+    "physical_source_rows": 1803,
+    "code_fingerprints_match": true
+  }
+}

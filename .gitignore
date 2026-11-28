@@ -1,5 +1,7 @@
 # 원본 시세·대용량 데이터 (git에 올리지 않음)
 /rowdata/
+/docs/의뢰_row/녹\음/
+/docs/의뢰_row/녹\음*.txt
 *.csv
 *.parquet
 *.feather
@@ -21,6 +23,7 @@ logs/
 *.log
 
 # 비밀키·증권사 계정정보
+/runtime/
 .env
 .env.*
 !.env.example
@@ -68,3 +71,6 @@ Desktop.ini
 *.swp
 *.swo
 *~
+
+**/*gijeongcho_api.text
+**/*Maeng_api.text

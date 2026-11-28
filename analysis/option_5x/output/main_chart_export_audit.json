@@ -1,0 +1,18 @@
+{
+  "cases": 404,
+  "records": 2020,
+  "fills": 7520,
+  "buyFills": 3760,
+  "ma120BuyFills": 1370,
+  "ma120Signals": 985,
+  "csvRows": 7520,
+  "oppositeSignals": 404,
+  "errors": [],
+  "dataRevisions": {
+    "S1-v0.2": "7bdafbf27850cbd7",
+    "S1-v0.3": "54f4e8a749195a08",
+    "S1-v0.4": "546d87c521c52daa",
+    "S1-v0.5": "b406eedeb1e4ee07",
+    "S1-v0.6": "687a0ab220aac60a"
+  }
+}

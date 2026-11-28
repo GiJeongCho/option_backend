@@ -1,0 +1,419 @@
+{
+  "spec": "S1-v0.2 main v1.0 2026-11-23",
+  "seed": 20000000,
+  "daily_budget": 5000000,
+  "expiry_mapping": "existing derived mapping; user authorized fallback",
+  "official_mapping_verified": false,
+  "candidate_expiry_days": 297,
+  "computed_days": 283,
+  "excluded_days": [
+    {
+      "expiry_date": "20250403",
+      "product_kind": "THURSDAY",
+      "series": "2504W1",
+      "prior_date": "20250402",
+      "status": "missing_prior_for_ma",
+      "pnl": "",
+      "source_file": "backend\\rowdata\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-1)\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-1)_20250403.csv"
+    },
+    {
+      "expiry_date": "20251013",
+      "product_kind": "MONDAY",
+      "series": "2510W2",
+      "prior_date": "20251010",
+      "status": "missing_prior_for_ma",
+      "pnl": "",
+      "source_file": "backend\\rowdata\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-1)\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-1)_20251013.csv"
+    },
+    {
+      "expiry_date": "20260105",
+      "product_kind": "MONDAY",
+      "series": "2601W1",
+      "prior_date": "20260102",
+      "status": "missing_prior_for_ma",
+      "pnl": "",
+      "source_file": "backend\\rowdata\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-1)\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-1)_20260105.csv"
+    },
+    {
+      "expiry_date": "20260122",
+      "product_kind": "THURSDAY",
+      "series": "2601W4",
+      "prior_date": "20260121",
+      "status": "missing_prior_for_ma",
+      "pnl": "",
+      "source_file": "backend\\rowdata\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-1)\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-1)_20260122.csv"
+    },
+    {
+      "expiry_date": "20260226",
+      "product_kind": "THURSDAY",
+      "series": "2602W4",
+      "prior_date": "20260225",
+      "status": "missing_prior_for_ma",
+      "pnl": "",
+      "source_file": "backend\\rowdata\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-1)\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-1)_20260226.csv"
+    },
+    {
+      "expiry_date": "20260305",
+      "product_kind": "THURSDAY",
+      "series": "2603W1",
+      "prior_date": "20260304",
+      "status": "missing_prior_for_ma",
+      "pnl": "",
+      "source_file": "backend\\rowdata\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-1)\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-1)_20260305.csv"
+    },
+    {
+      "expiry_date": "20260319",
+      "product_kind": "THURSDAY",
+      "series": "2603W3",
+      "prior_date": "20260318",
+      "status": "missing_prior_for_ma",
+      "pnl": "",
+      "source_file": "backend\\rowdata\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-1)\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-1)_20260319.csv"
+    },
+    {
+      "expiry_date": "20260416",
+      "product_kind": "THURSDAY",
+      "series": "2604W3",
+      "prior_date": "20260415",
+      "status": "missing_prior_for_ma",
+      "pnl": "",
+      "source_file": "backend\\rowdata\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-1)\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-1)_20260416.csv"
+    },
+    {
+      "expiry_date": "20260713",
+      "product_kind": "MONDAY",
+      "series": "2607W2",
+      "prior_date": "20260710",
+      "status": "missing_prior_for_ma",
+      "pnl": "",
+      "source_file": "backend\\rowdata\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-2)\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-2)_20260713.csv"
+    },
+    {
+      "expiry_date": "20260720",
+      "product_kind": "MONDAY",
+      "series": "2607W3",
+      "prior_date": "20260716",
+      "status": "missing_prior_for_ma",
+      "pnl": "",
+      "source_file": "backend\\rowdata\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-2)\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-2)_20260720.csv"
+    },
+    {
+      "expiry_date": "20260730",
+      "product_kind": "THURSDAY",
+      "series": "2607W5",
+      "prior_date": "20260729",
+      "status": "missing_prior_for_ma",
+      "pnl": "",
+      "source_file": "backend\\rowdata\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-2)\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-2)_20260730.csv"
+    },
+    {
+      "expiry_date": "20260831",
+      "product_kind": "MONDAY",
+      "series": "2608W5",
+      "prior_date": "20260828",
+      "status": "missing_prior_for_ma",
+      "pnl": "",
+      "source_file": "backend\\rowdata\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-2)\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4831-2)_20260831.csv"
+    },
+    {
+      "expiry_date": "20260928",
+      "product_kind": "MONDAY",
+      "series": "2609W4",
+      "prior_date": "20260923",
+      "status": "missing_prior_for_ma",
+      "pnl": "",
+      "source_file": "backend\\rowdata\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4949-1)\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(주문번호-4949-1)_20260928.csv"
+    },
+    {
+      "expiry_date": "20261001",
+      "product_kind": "THURSDAY",
+      "series": "2610W1",
+      "prior_date": "20260930",
+      "status": "missing_prior_for_ma",
+      "pnl": "",
+      "source_file": "backend\\rowdata\\[파생 옵션 코스피200 위클리]일중 매매정보(1분)(R2-2026년10월)\\R2_2026년10월_1분_20261001.csv"
+    }
+  ],
+  "variants": {
+    "S1-v0.2": {
+      "all": {
+        "period": "20230803~20261029",
+        "pnl": 26708000,
+        "return_pct": 133.54,
+        "trade_days": 236,
+        "win_days": 118,
+        "win_rate_pct": 50.0,
+        "max_drawdown_won": -59730000
+      },
+      "years": {
+        "2023": {
+          "period": "20230803~20231228",
+          "pnl": 5695500,
+          "return_pct": 28.48,
+          "trade_days": 27,
+          "win_days": 14,
+          "win_rate_pct": 51.9,
+          "max_drawdown_won": -21206000
+        },
+        "2024": {
+          "period": "20240102~20241230",
+          "pnl": -16046500,
+          "return_pct": -80.23,
+          "trade_days": 70,
+          "win_days": 32,
+          "win_rate_pct": 45.7,
+          "max_drawdown_won": -42758000
+        },
+        "2025": {
+          "period": "20250102~20251230",
+          "pnl": -14889500,
+          "return_pct": -74.45,
+          "trade_days": 80,
+          "win_days": 38,
+          "win_rate_pct": 47.5,
+          "max_drawdown_won": -39853500
+        },
+        "2026": {
+          "period": "20260112~20261029",
+          "pnl": 51948500,
+          "return_pct": 259.74,
+          "trade_days": 59,
+          "win_days": 34,
+          "win_rate_pct": 57.6,
+          "max_drawdown_won": -20584000
+        }
+      },
+      "buy_fills": 752,
+      "fills_2026": 530,
+      "exit_reasons": {
+        "target": 432,
+        "stop": 103,
+        "last_close": 217
+      }
+    },
+    "S1-v0.3": {
+      "all": {
+        "period": "20230803~20261029",
+        "pnl": -59222000,
+        "return_pct": -296.11,
+        "trade_days": 236,
+        "win_days": 83,
+        "win_rate_pct": 35.2,
+        "max_drawdown_won": -163963000
+      },
+      "years": {
+        "2023": {
+          "period": "20230803~20231228",
+          "pnl": 575500,
+          "return_pct": 2.88,
+          "trade_days": 27,
+          "win_days": 11,
+          "win_rate_pct": 40.7,
+          "max_drawdown_won": -29211000
+        },
+        "2024": {
+          "period": "20240102~20241230",
+          "pnl": 4418500,
+          "return_pct": 22.09,
+          "trade_days": 70,
+          "win_days": 26,
+          "win_rate_pct": 37.1,
+          "max_drawdown_won": -41243500
+        },
+        "2025": {
+          "period": "20250102~20251230",
+          "pnl": -123519500,
+          "return_pct": -617.6,
+          "trade_days": 80,
+          "win_days": 20,
+          "win_rate_pct": 25.0,
+          "max_drawdown_won": -160961500
+        },
+        "2026": {
+          "period": "20260112~20261029",
+          "pnl": 59303500,
+          "return_pct": 296.52,
+          "trade_days": 59,
+          "win_days": 26,
+          "win_rate_pct": 44.1,
+          "max_drawdown_won": -27982500
+        }
+      },
+      "buy_fills": 752,
+      "fills_2026": 530,
+      "exit_reasons": {
+        "target": 274,
+        "last_close": 347,
+        "stop": 131
+      }
+    },
+    "S1-v0.4": {
+      "all": {
+        "period": "20230803~20261029",
+        "pnl": 46015500,
+        "return_pct": 230.08,
+        "trade_days": 236,
+        "win_days": 77,
+        "win_rate_pct": 32.6,
+        "max_drawdown_won": -156573500
+      },
+      "years": {
+        "2023": {
+          "period": "20230803~20231228",
+          "pnl": -649500,
+          "return_pct": -3.25,
+          "trade_days": 27,
+          "win_days": 11,
+          "win_rate_pct": 40.7,
+          "max_drawdown_won": -31351000
+        },
+        "2024": {
+          "period": "20240102~20241230",
+          "pnl": 21136000,
+          "return_pct": 105.68,
+          "trade_days": 70,
+          "win_days": 24,
+          "win_rate_pct": 34.3,
+          "max_drawdown_won": -35438500
+        },
+        "2025": {
+          "period": "20250102~20251230",
+          "pnl": -101342000,
+          "return_pct": -506.71,
+          "trade_days": 80,
+          "win_days": 18,
+          "win_rate_pct": 22.5,
+          "max_drawdown_won": -148169000
+        },
+        "2026": {
+          "period": "20260112~20261029",
+          "pnl": 126871000,
+          "return_pct": 634.35,
+          "trade_days": 59,
+          "win_days": 24,
+          "win_rate_pct": 40.7,
+          "max_drawdown_won": -28437500
+        }
+      },
+      "buy_fills": 752,
+      "fills_2026": 530,
+      "exit_reasons": {
+        "target": 234,
+        "last_close": 377,
+        "stop": 141
+      }
+    },
+    "S1-v0.5": {
+      "all": {
+        "period": "20230803~20261029",
+        "pnl": 25010500,
+        "return_pct": 125.05,
+        "trade_days": 236,
+        "win_days": 70,
+        "win_rate_pct": 29.7,
+        "max_drawdown_won": -175689500
+      },
+      "years": {
+        "2023": {
+          "period": "20230803~20231228",
+          "pnl": 4240500,
+          "return_pct": 21.2,
+          "trade_days": 27,
+          "win_days": 11,
+          "win_rate_pct": 40.7,
+          "max_drawdown_won": -31286000
+        },
+        "2024": {
+          "period": "20240102~20241230",
+          "pnl": -8234000,
+          "return_pct": -41.17,
+          "trade_days": 70,
+          "win_days": 23,
+          "win_rate_pct": 32.9,
+          "max_drawdown_won": -31977000
+        },
+        "2025": {
+          "period": "20250102~20251230",
+          "pnl": -130084500,
+          "return_pct": -650.42,
+          "trade_days": 80,
+          "win_days": 15,
+          "win_rate_pct": 18.8,
+          "max_drawdown_won": -172559000
+        },
+        "2026": {
+          "period": "20260112~20261029",
+          "pnl": 159088500,
+          "return_pct": 795.44,
+          "trade_days": 59,
+          "win_days": 21,
+          "win_rate_pct": 35.6,
+          "max_drawdown_won": -28959500
+        }
+      },
+      "buy_fills": 752,
+      "fills_2026": 530,
+      "exit_reasons": {
+        "target": 200,
+        "last_close": 404,
+        "stop": 148
+      }
+    },
+    "S1-v0.6": {
+      "all": {
+        "period": "20230803~20261029",
+        "pnl": 21948000,
+        "return_pct": 109.74,
+        "trade_days": 236,
+        "win_days": 67,
+        "win_rate_pct": 28.4,
+        "max_drawdown_won": -191945000
+      },
+      "years": {
+        "2023": {
+          "period": "20230803~20231228",
+          "pnl": -9944500,
+          "return_pct": -49.72,
+          "trade_days": 27,
+          "win_days": 11,
+          "win_rate_pct": 40.7,
+          "max_drawdown_won": -31271000
+        },
+        "2024": {
+          "period": "20240102~20241230",
+          "pnl": -24296500,
+          "return_pct": -121.48,
+          "trade_days": 70,
+          "win_days": 23,
+          "win_rate_pct": 32.9,
+          "max_drawdown_won": -44006000
+        },
+        "2025": {
+          "period": "20250102~20251230",
+          "pnl": -129949500,
+          "return_pct": -649.75,
+          "trade_days": 80,
+          "win_days": 14,
+          "win_rate_pct": 17.5,
+          "max_drawdown_won": -175101500
+        },
+        "2026": {
+          "period": "20260112~20261029",
+          "pnl": 186138500,
+          "return_pct": 930.69,
+          "trade_days": 59,
+          "win_days": 19,
+          "win_rate_pct": 32.2,
+          "max_drawdown_won": -33269500
+        }
+      },
+      "buy_fills": 752,
+      "fills_2026": 530,
+      "exit_reasons": {
+        "last_close": 431,
+        "stop": 153,
+        "target": 168
+      }
+    }
+  }
+}

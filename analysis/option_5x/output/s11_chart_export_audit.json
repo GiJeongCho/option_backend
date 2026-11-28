@@ -1,0 +1,17 @@
+{
+  "cases": 404,
+  "records": 1616,
+  "fills": 6016,
+  "buyFills": 3008,
+  "ma120BuyFills": 1096,
+  "ma120Signals": 788,
+  "csvRows": 6016,
+  "oppositeSignals": 404,
+  "errors": [],
+  "dataRevisions": {
+    "S11-v0.2": "fa4c5d8693d1368c",
+    "S11-v0.3": "e0c578c7d3657958",
+    "S11-v0.4": "286cd952ecc0bd0a",
+    "S11-v0.5": "e70036cbf81d1d0d"
+  }
+}
