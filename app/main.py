@@ -293,7 +293,7 @@ def strategy_export(
     try:
         content = build_strategy_workbook(strategy_analysis_service, strategies.split(','), year, start_date, end_date)
         return Response(content, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                        headers={"Content-Disposition": 'attachment; filename="halfcut_reverse_main.xlsx"', "Cache-Control": "no-store"})
+                        headers={"Content-Disposition": 'attachment; filename="halfcut_reverse_base.xlsx"', "Cache-Control": "no-store"})
     except ValueError as error:
         raise HTTPException(status_code=400, detail=str(error)) from error
     except DataNotFoundError as error:

@@ -1,6 +1,6 @@
-# 메뉴 재구성과 main 전략 운영
+# 메뉴 재구성과 하프컷 리버스_base 운영
 
-2026-11-23 기준 운영 전략 계열은 **S1 · 하프컷 리버스_main**입니다. **v0.2~v0.6의 다섯 버전은 2~6배 청산**이며 익절 배수만 다릅니다. 기존 main의 진입·손절 계산을 유지했습니다. 이전 다른 전략 계열은 운영 목록에 등록하지 않습니다.
+2026-11-23 기준 운영 전략 계열은 **S1 · 하프컷 리버스_base**입니다. **v0.2~v0.6의 다섯 버전은 2~6배 청산**이며 익절 배수만 다릅니다. 기존 명세의 진입·손절 계산을 유지했습니다. 이전 다른 전략 계열은 운영 목록에 등록하지 않습니다.
 
 ## 화면 구성
 
@@ -17,7 +17,7 @@
 
 코드 이름만 변경한 것으로, 원자료를 새 실행 파일로 재계산한 매수·매도 시각·가격·수량·손익은 기존 main 2배와 같습니다. 전체 순손익 26,708,000원, 2026년 순손익 51,948,500원입니다. 기준금 대비 기본 수익률과 잔고 제약을 적용한 재계산은 구별합니다.
 
-명세는 `backend/docs/S1_v0.2_main.md`입니다. 계산 실행 파일은 `backend/analysis/option_5x/strategy1_main_backtest.py`, 결과 접두어는 `strategy1_main_`입니다. 전체 새로고침은 `refresh_all_backtests.py`에서 원자료 프로파일과 main만 실행합니다.
+명세는 `backend/docs/S1_v0.2_main.md`입니다. 계산 실행 파일은 `backend/analysis/option_5x/strategy1_main_backtest.py`, 결과 접두어는 `strategy1_main_`입니다. 전체 새로고침은 `refresh_all_backtests.py`에서 원자료 프로파일과 하프컷 리버스_base를 실행합니다.
 
 이전 공개 전략의 목록·메타데이터·개별 API 경로는 제거했습니다. 원자료와 과거 연구용 실행 파일·결과는 재현을 위해 남겼으며, 사용하지 않는 화면과 과거 분석 서비스는 `backend/analysis/archive/`로 옮겼습니다. 해당 폴더는 현재 프론트 빌드나 공개 API에서 사용하지 않습니다.
 
@@ -36,7 +36,7 @@
 - `frontend/src/components/StrategyComparePage.tsx`: 전략·연도별 비교.
 - `StrategyTradeInspector.tsx`: 실제 체결과 고정 반대 짝의 분봉 검증.
 - `StrategyLogicDocument.tsx`: Markdown 표·강조 렌더링.
-- `backend/app/strategy_analysis_service.py`: main 다섯 버전 등록, 조회, 기간 필터, 성과·실현손익.
+- `backend/app/strategy_analysis_service.py`: 하프컷 리버스_base 다섯 버전 등록, 조회, 기간 필터, 성과·실현손익.
 - `backend/app/strategy_export.py`: XLSX 생성.
 
 ## 실행·배포 반영

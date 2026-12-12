@@ -24,12 +24,13 @@ class MainCatalogTest(unittest.TestCase):
         self.assertEqual(catalog['defaultStrategyVersion'],'S1-v0.2')
         self.assertEqual({item['version'] for item in catalog['strategies']},{f'S1-v0.{n}' for n in range(2,7)})
         main = next(item for item in catalog['strategies'] if item['version']=='S1-v0.2')
-        self.assertEqual(main['metadata']['title'],'하프컷 리버스_main')
+        self.assertEqual({item['metadata']['title'] for item in catalog['strategies']},{'하프컷 리버스_base'})
         self.assertEqual(main['metadata']['family'],'S1')
         self.assertEqual(main['summary']['totalPnl'],26708000)
         doc = self.service.strategy_version_logic('S1-v0.2')['document']
         self.assertTrue(doc['available'])
         self.assertIn('S1-v0.2',doc['content'])
+        self.assertIn('하프컷 리버스_base',doc['content'])
 
     def test_all_five_variants_have_identical_entries_and_distinct_exits(self):
         before=None
@@ -80,8 +81,10 @@ class MainCatalogTest(unittest.TestCase):
         response=self.client.get('/api/strategy-analysis/export',params={'strategies':'S1-v0.2','year':'2026'})
         self.assertEqual(response.status_code,200)
         self.assertIn('spreadsheetml',response.headers['content-type'])
+        self.assertEqual(response.headers['content-disposition'],'attachment; filename="halfcut_reverse_base.xlsx"')
         book=load_workbook(io.BytesIO(response.content),read_only=True,data_only=True)
         summary,daily,trades=book.worksheets[0],book.worksheets[2],book.worksheets[3]
+        self.assertEqual(summary.cell(2,2).value,'하프컷 리버스_base')
         self.assertEqual(summary.cell(2,6).value,51948500)
         self.assertEqual(trades.max_row,1061)
         self.assertEqual(sum(row[11] or 0 for row in trades.iter_rows(min_row=2,values_only=True)),51948500)
